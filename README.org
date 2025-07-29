@@ -1,0 +1,22 @@
+* Starting kind on ubuntu 24.04 and podman
+=systemd-run --scope --user -p "Delegate=yes" kind create cluster=
+source: https://kind.sigs.k8s.io/docs/user/rootless/
+
+* Temporarily increase the inotify limit (too many open files error)
+#+BEGIN_SRC
+sudo sysctl fs.inotify.max_user_watches=524288
+sudo sysctl fs.inotify.max_user_instances=512
+#+END_SRC
+
+** Permanent solution
+edit the =/etc/sysctl.conf=:
+#+BEGIN_SRC
+  fs.inotify.max_user_watches = 524288
+  fs.inotify.max_user_instances = 512
+#+END_SRC
+
+* Check if OLM was installed and install it
+#+BEGIN_SRC
+operator-sdk olm status
+operator-sdk olm install
+#+END_SRC
