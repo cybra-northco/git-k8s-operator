@@ -1,0 +1,44 @@
+apiVersion: operators.coreos.com/v1alpha1
+kind: ClusterServiceVersion
+metadata:
+  annotations:
+    alm-examples: '[]'
+    capabilities: Basic Install
+  name: git-k8s-operator.v0.0.0
+  namespace: placeholder
+spec:
+  apiservicedefinitions: {}
+  customresourcedefinitions:
+    owned:
+    - description: Checkout is the Schema for the checkouts API.
+      displayName: Checkout
+      kind: Checkout
+      name: checkouts.git.north-pacific.co
+      version: v1alpha1
+  description: Represent git repositories in a k8s cluster
+  displayName: Git K8s Operator
+  icon:
+  - base64data: ""
+    mediatype: ""
+  install:
+    spec:
+      deployments: null
+    strategy: ""
+  installModes:
+  - supported: false
+    type: OwnNamespace
+  - supported: false
+    type: SingleNamespace
+  - supported: false
+    type: MultiNamespace
+  - supported: true
+    type: AllNamespaces
+  keywords:
+  - git
+  links:
+  - name: Git K8s Operator
+    url: https://git-k8s-operator.domain
+  maturity: alpha
+  provider:
+    name: North Pacific Co
+  version: 0.0.0
