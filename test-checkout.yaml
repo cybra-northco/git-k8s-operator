@@ -1,0 +1,7 @@
+apiVersion: git.north-pacific.co/v1alpha1
+kind: Checkout
+metadata:
+  name: my-test-checkout
+  namespace: default
+spec:
+  foo: "example-value"

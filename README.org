@@ -37,3 +37,11 @@ Hopefully the root user erro is now gone with v0.0.3
 #+BEGIN_SRC bash
   operator-sdk run bundle-upgrade docker.io/cybra/git-k8s-operator-bundle:v0.0.3
 #+END_SRC
+
+* Where to find CRDs:
+The Checkout CRD definition can be found in two main locations:
+
+1. Go struct definition: api/v1alpha1/checkout_types.go:1 - This defines the Go types/structs for the CRD
+2. Generated CRD YAML: config/crd/bases/git.north-pacific.co_checkouts.yaml:1 - This is the actual Kubernetes CRD manifest
+
+The Go types file contains the API definition that gets compiled into the CRD YAML.
