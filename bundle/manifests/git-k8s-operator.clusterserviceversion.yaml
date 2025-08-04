@@ -18,10 +18,10 @@ metadata:
         }
       ]
     capabilities: Basic Install
-    createdAt: "2025-07-29T20:04:45Z"
+    createdAt: "2025-08-04T20:25:15Z"
     operators.operatorframework.io/builder: operator-sdk-v1.41.1
     operators.operatorframework.io/project_layout: go.kubebuilder.io/v4
-  name: git-k8s-operator.v0.0.1
+  name: git-k8s-operator.v0.0.3
   namespace: placeholder
 spec:
   apiservicedefinitions: {}
@@ -108,7 +108,7 @@ spec:
                 - --health-probe-bind-address=:8081
                 command:
                 - /manager
-                image: docker.io/cybra/git-k8s-operator-bundle:v0.0.1
+                image: docker.io/cybra/git-k8s-operator:v0.0.3
                 livenessProbe:
                   httpGet:
                     path: /healthz
@@ -192,4 +192,4 @@ spec:
   maturity: alpha
   provider:
     name: North Pacific Co
-  version: 0.0.1
+  version: 0.0.3

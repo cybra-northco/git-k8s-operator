@@ -1,22 +1,39 @@
-* Starting kind on ubuntu 24.04 and podman
-=systemd-run --scope --user -p "Delegate=yes" kind create cluster=
-source: https://kind.sigs.k8s.io/docs/user/rootless/
-
 * Temporarily increase the inotify limit (too many open files error)
-#+BEGIN_SRC
-sudo sysctl fs.inotify.max_user_watches=524288
-sudo sysctl fs.inotify.max_user_instances=512
+#+BEGIN_SRC bash
+  sudo sysctl fs.inotify.max_user_watches=524288
+  sudo sysctl fs.inotify.max_user_instances=512
 #+END_SRC
 
 ** Permanent solution
 edit the =/etc/sysctl.conf=:
-#+BEGIN_SRC
+#+BEGIN_SRC conf
   fs.inotify.max_user_watches = 524288
   fs.inotify.max_user_instances = 512
 #+END_SRC
 
+* Starting kind on ubuntu 24.04 and podman
+=systemd-run --scope --user -p "Delegate=yes" kind create cluster=
+source: https://kind.sigs.k8s.io/docs/user/rootless/
+
 * Check if OLM was installed and install it
-#+BEGIN_SRC
-operator-sdk olm status
-operator-sdk olm install
+#+BEGIN_SRC bash
+  operator-sdk olm status
+  operator-sdk olm install
+#+END_SRC
+
+* Build and push the operator bundle
+#+BEGIN_SRC bash
+  make bundle-build bundle-push BUNDLE_IMG="docker.io/cybra/git-k8s-operator-bundle:v0.0.3"
+#+END_SRC
+
+* Install the operator bundle
+#+BEGIN_SRC bash
+  operator-sdk run bundle docker.io/cybra/git-k8s-operator-bundle:v0.0.3
+#+END_SRC
+
+Hopefully the root user erro is now gone with v0.0.3
+
+* Upgrade the running bundle
+#+BEGIN_SRC bash
+  operator-sdk run bundle-upgrade docker.io/cybra/git-k8s-operator-bundle:v0.0.3
 #+END_SRC
